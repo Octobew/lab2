@@ -28,3 +28,87 @@ app.listen(port, () => {
     res.send(output);
   })
 
+interface Event {
+ id: number;
+ category: string;
+ title: string;
+ description: string;
+ location: string;
+ date: string;
+ time: string;
+ petsAllowed: boolean;
+ organizer: string;
+}
+
+const events: Event[] = [
+ {
+       id: 1,
+       category: "Music",
+       title: "Concert",
+       description: "A live concert",
+       location: "London",
+       date: "2021-07-01",
+       time: "19:00",
+       petsAllowed: false,
+       organizer: "Live Nation",
+   },
+   {
+       id: 2,
+       category: "Art",
+       title: "Art Exhibition",
+       description: "Modern art exhibition",
+       location: "New York",
+       date: "2021-08-15",
+       time: "10:00",
+       petsAllowed: true,
+       organizer: "Art World",
+   },
+   {
+       id: 3,
+       category: "Tech",
+       title: "Tech Conference",
+       description: "Annual tech conference",
+       location: "San Francisco",
+       date: "2021-09-10",
+       time: "09:00",
+       petsAllowed: false,
+       organizer: "Tech Corp",
+   },
+   {
+       id: 4,
+       category: "Sports",
+       title: "Football Match",
+       description: "A football match",
+       location: "Paris",
+       date: "2021-10-05",
+       time: "15:00",
+       petsAllowed: false,
+       organizer: "Sports Corp",
+   },
+   {
+       id: 5,
+       category: "Food",
+       title: "Food Festival",
+       description: "A food festival",
+       location: "Tokyo",
+       date: "2021-11-20",
+       time: "12:00",
+       petsAllowed: true,
+       organizer: "Food Corp",
+   },
+   {
+       id: 6,
+       category: "Education",
+       title: "Workshop",
+       description: "Educational workshop",
+       location: "Berlin",
+       date: "2021-12-01",
+       time: "14:00",
+       petsAllowed: false,
+       organizer: "Edu World",
+   }
+];
+
+app.get("/events", (req, res) => {
+ res.json(events);
+});
